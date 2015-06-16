@@ -61,10 +61,6 @@ Have fun! 😄
 
 * [[Enable ScreenSharing from terminal]]
 
-## Windows
-
-* [[Setting up a DotNetNuke development environment]]
-
 ## Miscellany
 
 * [[SFTP Only]]: how to set up locked down SFTP access
