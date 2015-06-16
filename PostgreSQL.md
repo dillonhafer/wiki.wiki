@@ -31,57 +31,6 @@ sudo service procps start
 sudo aptitude install postgresql-client-9.1 libpq-dev
 ```
 
-## How Bulk Assign Permissions for New Apps
-
-Export CSV from this query.
-
-```
-#!sql
-select table_schema, table_name
-from information_schema.tables
-where table_schema not in('pg_catalog', 'information_schema', 'archive', '<role>')
-order by table_schema, table_name
-```
-
-Edit CSV and add columns 'select', 'sequence', 'insert', 'update', and 'delete'. Put something in the cell if the new application needs that permission.
-
-Run script with two params: csv file name and role name.
-
-```
-ruby grant_from_csv.rb tables.csv hac_student
-```
-
-```
-#!ruby
-
-#!/usr/local/bin/ruby
-
-require 'csv'
-
-csv_file_name = ARGV[0]
-role_name = ARGV[1]
-
-tables = CSV.parse(File.open(csv_file_name).read, :headers => true, :return_headers => false)
-
-puts "BEGIN;"
-tables.each do |r|
-  table_permissions = []
-  table_permissions.push "SELECT" if r["select"]
-  table_permissions.push "INSERT" if r["insert"]
-  table_permissions.push "UPDATE" if r["update"]
-  table_permissions.push "DELETE" if r["delete"]
-  table_permissions = table_permissions.compact
-  
-  unless table_permissions.empty?
-    puts "GRANT #{table_permissions.join(', ')} ON #{r['table_schema']}.#{r['table_name']} TO #{role_name};"
-    if r["sequence"]
-      puts "GRANT USAGE ON #{r['table_schema']}.#{r['table_name']}_id_seq TO #{role_name};"
-    end
-  end
-end
-puts "COMMIT;"
-```
-
 ## Test Sync Performance
 
 Useful to test that performance isn't *too good*. If it is too good then it is doing write-caching somewhere.
