@@ -38,7 +38,6 @@ Have fun! 😄
 * [[Ruby on Rails Setup on OSX]]: info on normal setup of ruby and rails on OSX client/server
 * [[Ruby on Rails Setup on Windows]]: info on normal setup of ruby and rails on Windows client/server
 * [[Redmine]]
-* [[Deploying Rails apps to bluehost]]
 
 ## Linux
 
