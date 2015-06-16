@@ -61,11 +61,11 @@ Have fun! 😄
 
 ## OSX
 
-* [Enable ScreenSharing from terminal](entries/screen-sharing-terminal.md)
+* [[Enable ScreenSharing from terminal]]
 
 ## Windows
 
-* [Setting up a DotNetNuke development environment](entries/setting-up-dnn-development-env.md)
+* [[Setting up a DotNetNuke development environment]]
 
 ## Miscellany
 
@@ -75,4 +75,4 @@ Have fun! 😄
 * [[Windows]]
 * [[rdiff-backup]]
 * [[Finding a rogue daemonized process]]
-* [SASS](entries/sass.md)
+* [[SASS]]
