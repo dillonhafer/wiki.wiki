@@ -28,15 +28,15 @@ There is also an attached ruby/applescript to do this for you.
 ```ruby
 
 #!/usr/bin/ruby
-def ask_with(app, question, button_text)
-  script_response = %x[osascript -e 'tell app \"#{app}\" to display dialog \"#{question}\" buttons {\"#{button_text}\"} default button 1 default answer \"\" with answer with icon 1 with title \"SSH Tunnel\"']
+def ask_terminal(question, button_text="Next")
+  script_response = %x[osascript -e 'tell app \"Terminal\" to display dialog \"#{question}\" buttons {\"#{button_text}\"} default button 1 default answer \"\" with answer with icon 1 with title \"SSH Tunnel\"']
   script_response.chomp[14...(script_response.chomp.length - (button_text.length + 18))]
 end
 
-remote_address  = ask_with "Terminal", "What is the remote server address?", "Next"
-forward_address = ask_with "Terminal", "What is the address you want to forward from?", "Next"
-forward_port    = ask_with "Terminal", "What port do you want to forward?", "Next"
-local_port      = ask_with "Terminal", "What local port do you want to use to connect?", "Start Remote Tunnel"
+remote_address  = ask_terminal "What is the remote server address?"
+forward_address = ask_terminal "What is the address you want to forward from?"
+forward_port    = ask_terminal "What port do you want to forward?"
+local_port      = ask_terminal "What local port do you want to use to connect?", "Start Remote Tunnel"
 
 command = "ssh -L #{local_port}:#{forward_address}:#{forward_port} #{remote_address}"
 
