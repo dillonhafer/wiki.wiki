@@ -4,7 +4,7 @@ Primary source of information on this are the online "docs":http://www.nongnu.or
 
 Sample backup command:
 ```
-rdiff-backup --verbosity 5 boar-backup::/home /home/rdiff/disk1/backup
+rdiff-backup --verbosity 5 my-backup::/home /home/rdiff/disk1/backup
 ```
 
 Verbosity 5 is used so it logs what files have changed.
