@@ -37,7 +37,6 @@ Have fun! 😄
 * [[Ruby on Rails Setup on Ubuntu]]: info on normal setup of ruby and rails on Ubuntu client/server
 * [[Ruby on Rails Setup on OSX]]: info on normal setup of ruby and rails on OSX client/server
 * [[Ruby on Rails Setup on Windows]]: info on normal setup of ruby and rails on Windows client/server
-* [[Redmine]]
 
 ## Linux
 
