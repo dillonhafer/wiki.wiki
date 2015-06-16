@@ -20,13 +20,12 @@ Have fun! 😄
 
 ## GIT SCM
 
-* [Git Helps](entries/git-helps.md)
+* [[Git Helps]]
 
 ## Security
 
 * [OWASP](https://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project)
-* [Properly configure SSH](entries/ssh.md)
-* [SSL](entries/ssl.md)
+* [[Properly configure SSH]]
 * [[SSL]]
 
 ## Database
