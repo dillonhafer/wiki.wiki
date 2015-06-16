@@ -25,8 +25,7 @@ More info at:
 
 There is also an attached ruby/applescript to do this for you.
 
-```
-#!ruby
+```ruby
 
 #!/usr/bin/ruby
 def ask_with(app, question, button_text)
